@@ -4,7 +4,6 @@
     "package": "io.github.pistonpoek.teamlocator.mixin",
     "compatibilityLevel": "JAVA_21",
     "mixins": [
-        "network.protocol.game.ClientboundSetPlayerTeamPacketMixin",
         "world.scores.PlayerTeamMixin",
         "world.scores.PlayerTeamPackedMixin",
         "world.scores.ScoreboardMixin",
