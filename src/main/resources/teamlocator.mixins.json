@@ -1,0 +1,19 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "io.github.pistonpoek.teamlocator.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "network.protocol.game.ClientboundSetPlayerTeamPacketMixin",
+        "world.scores.PlayerTeamMixin",
+        "world.scores.PlayerTeamPackedMixin",
+        "world.scores.ScoreboardMixin",
+        "world.waypoints.WaypointTransmitterMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    },
+    "overwrites": {
+        "requireAnnotations": true
+    }
+}

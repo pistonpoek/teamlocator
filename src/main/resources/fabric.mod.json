@@ -1,0 +1,42 @@
+{
+    "schemaVersion": 1,
+    "id": "${id}",
+    "version": "${version}",
+    "name": "Team Locator",
+    "description": "Adds team options for the locator bar.",
+    "authors": [
+        "pistonpoek"
+    ],
+    "contact": {
+        "email": "pistonpoek@gmail.com",
+        "homepage": "https://modrinth.com/mod/teamlocator",
+        "sources": "https://github.com/pistonpoek/teamlocator",
+        "issues": "https://github.com/pistonpoek/teamlocator/issues"
+    },
+    "license": "All-Rights-Reserved",
+    "icon": "assets/teamlocator/icon.png",
+    "environment": "*",
+    "entrypoints": {
+        "fabric-datagen": [
+            "io.github.pistonpoek.teamlocator.data.TeamLocatorDataGenerator"
+        ],
+        "client": [
+            "io.github.pistonpoek.teamlocator.TeamLocatorClient"
+        ],
+        "main": [
+            "io.github.pistonpoek.teamlocator.TeamLocator"
+        ]
+    },
+    "mixins": [
+        "teamlocator.mixins.json",
+        {
+            "config": "teamlocator.client.mixins.json",
+            "environment": "client"
+        }
+    ],
+    "depends": {
+        "fabricloader": ">=${loader_version}",
+        "fabric-api": "*",
+        "minecraft": "${minecraft_version}"
+    }
+}

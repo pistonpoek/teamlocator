@@ -1,0 +1,4 @@
+{
+  "commands.teamlocator.team.option.locatorBarVisibility.success": "Locator bar visibility for team %s is now %s",
+  "commands.teamlocator.team.option.locatorBarVisibility.unchanged": "Nothing changed. Locator bar visibility is already that value"
+}

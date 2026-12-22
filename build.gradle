@@ -1,0 +1,113 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "$loom_version"
+    id 'maven-publish'
+}
+
+def minecraftVersion = project.minecraft_version
+def minecraftDependency = minecraftVersion.contains("-") ? "~${minecraftVersion.split('-')[0]}-" : "~${minecraftVersion}"
+version = project.mod_version + "+" + minecraftVersion
+group = project.domain
+
+def mod = project.mod_id
+
+base {
+    archivesName = project.mod_id
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        create(mod) {
+            sourceSet 'main'
+            sourceSet 'client'
+        }
+    }
+}
+
+fabricApi {
+    configureDataGeneration {
+        client = true
+        createRunConfiguration = true
+        modId = mod
+    }
+    configureTests {
+        createSourceSet = true
+        modId = "gametest"
+        eula = true
+    }
+}
+
+loom {
+    runs {
+        gameTestDev {
+            name "GameTest Dev"
+            inherit client
+            source 'gametest'
+            runDir "build/gametest"
+        }
+    }
+
+    accessWidenerPath = file("src/main/resources/${mod}.classtweaker")
+}
+
+repositories {
+    mavenLocal()
+    maven {
+        name = 'JitPack'
+        url = 'https://jitpack.io'
+    }
+    maven {
+        name = "Terraformers"
+        url = "https://maven.terraformersmc.com/releases"
+    }
+}
+
+dependencies {
+    // To change the versions see the gradle.properties file
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // Fabric API. This is technically optional, but you probably want it anyway.
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    // Mod menu to view mod meta data in development.
+    implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
+}
+
+processResources {
+    inputs.property "id", mod_id
+    inputs.property "version", mod_version
+    inputs.property "loader_version", loader_version
+    inputs.property "minecraft_version", minecraftDependency
+
+    filesMatching("fabric.mod.json") {
+        expand([
+                "id"               : mod_id,
+                "version"          : mod_version,
+                "loader_version"   : loader_version,
+                "minecraft_version": minecraftDependency
+        ])
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = "UTF-8"
+    it.options.release = 25
+}
+
+java {
+    withSourcesJar()
+
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+publishing {
+    publications {
+        register("mavenJava", MavenPublication) {
+            artifactId = mod
+            from components.java
+        }
+    }
+}
